@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  GitHub Pages doesn't support client-side routing out of the box: a direct
+  visit or refresh on e.g. /projects/medmanager 404s because no such file
+  exists on the server. This page catches that 404, encodes the intended
+  path into a query string, and redirects to index.html, which decodes it
+  back before React Router ever sees it. Not needed on Netlify or Vercel
+  (see public/_redirects and vercel.json). Only relevant for GitHub Pages.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jena Pantano, Software Developer</title>
+    <script>
+      var path = window.location.pathname + window.location.search + window.location.hash;
+      window.location.replace("/?redirect=" + encodeURIComponent(path));
+    </script>
+  </head>
+  <body></body>
+</html>
